@@ -1,0 +1,107 @@
+@model IEnumerable<DMGOTRAVEL.Web.DTOs.PagoDTO>
+
+@{
+    ViewData["Title"] = "Pagos";
+}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-credit-card-fill"></i> Gestión de Pagos
+        </h2>
+        <hr />
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                @if (Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Reserva</th>
+                                    <th>Usuario</th>
+                                    <th>Destino</th>
+                                    <th>Monto</th>
+                                    <th>Fecha Pago</th>
+                                    <th>Estado</th>
+                                    <th>Voucher</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.Id</td>
+                                        <td><span class="badge bg-secondary">#@item.ReservaId</span></td>
+                                        <td>@item.NombreUsuario</td>
+                                        <td>@item.NombreDestino</td>
+                                        <td class="fw-bold text-success">@item.Monto.ToString("C")</td>
+                                        <td>@item.FechaPago.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            @if (item.EstadoPago == "Aprobado")
+                                            {
+                                                <span class="badge bg-success">@item.EstadoPago</span>
+                                            }
+                                            else if (item.EstadoPago == "Pendiente")
+                                            {
+                                                <span class="badge bg-warning text-dark">@item.EstadoPago</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">@item.EstadoPago</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(item.VoucherUrl))
+                                            {
+                                                <a href="@item.VoucherUrl" target="_blank" class="btn btn-sm btn-outline-info">
+                                                    <i class="bi bi-file-earmark-image"></i> Ver
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">Sin voucher</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary" title="Ver detalles">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                @if (item.EstadoPago == "Pendiente")
+                                                {
+                                                    <a asp-action="AprobarPago" asp-route-id="@item.Id" class="btn btn-outline-success" title="Aprobar" onclick="return confirm('¿Está seguro de aprobar este pago?');">
+                                                        <i class="bi bi-check-circle"></i>
+                                                    </a>
+                                                    <a asp-action="RechazarPago" asp-route-id="@item.Id" class="btn btn-outline-danger" title="Rechazar" onclick="return confirm('¿Está seguro de rechazar este pago?');">
+                                                        <i class="bi bi-x-circle"></i>
+                                                    </a>
+                                                }
+                                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger" title="Eliminar">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info text-center">
+                        <i class="bi bi-info-circle me-2"></i>No hay pagos registrados.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

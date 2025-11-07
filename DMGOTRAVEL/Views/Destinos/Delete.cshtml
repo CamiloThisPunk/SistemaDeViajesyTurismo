@@ -1,0 +1,72 @@
+@model DMGOTRAVEL.Web.DTOs.DestinoDTO
+
+@{
+    ViewData["Title"] = "Eliminar Destino";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="bi bi-trash"></i> Eliminar Destino</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>¿Está seguro que desea eliminar este destino?</strong>
+                    <p class="mb-0 mt-2">Esta acción no se puede deshacer.</p>
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-3">Nombre:</dt>
+                    <dd class="col-sm-9">@Model.Nombre</dd>
+
+                    <dt class="col-sm-3">Descripción:</dt>
+                    <dd class="col-sm-9">@Model.Descripcion</dd>
+
+                    <dt class="col-sm-3">Ubicación:</dt>
+                    <dd class="col-sm-9">@Model.Ubicacion</dd>
+
+                    <dt class="col-sm-3">Precio:</dt>
+                    <dd class="col-sm-9">@Model.Precio.ToString("C")</dd>
+
+                    <dt class="col-sm-3">Disponibilidad:</dt>
+                    <dd class="col-sm-9">
+                        @if (Model.Disponibilidad)
+                        {
+                            <span class="badge bg-success">Disponible</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">No disponible</span>
+                        }
+                    </dd>
+                </dl>
+
+                @if (!string.IsNullOrEmpty(Model.ImagenUrl))
+                {
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Imagen:</label>
+                        <div>
+                            <img src="@Model.ImagenUrl" alt="@Model.Nombre" class="img-thumbnail" style="max-width: 300px;" />
+                        </div>
+                    </div>
+                }
+
+                <hr />
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Confirmar Eliminación
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

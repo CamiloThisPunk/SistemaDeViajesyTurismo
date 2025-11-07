@@ -1,0 +1,64 @@
+@model DMGOTRAVEL.Web.DTOs.DestinoDTO
+
+@{
+    ViewData["Title"] = "Detalles del Destino";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0"><i class="bi bi-info-circle"></i> Detalles del Destino</h4>
+            </div>
+            <div class="card-body">
+                @if (!string.IsNullOrEmpty(Model.ImagenUrl))
+                {
+                    <div class="text-center mb-4">
+                        <img src="@Model.ImagenUrl" alt="@Model.Nombre" class="img-fluid rounded shadow" style="max-height: 400px;" />
+                    </div>
+                }
+
+                <dl class="row">
+                    <dt class="col-sm-3">Nombre:</dt>
+                    <dd class="col-sm-9"><h5>@Model.Nombre</h5></dd>
+
+                    <dt class="col-sm-3">Descripción:</dt>
+                    <dd class="col-sm-9">@Model.Descripcion</dd>
+
+                    <dt class="col-sm-3">Ubicación:</dt>
+                    <dd class="col-sm-9"><i class="bi bi-geo-alt text-danger"></i> @Model.Ubicacion</dd>
+
+                    <dt class="col-sm-3">Precio:</dt>
+                    <dd class="col-sm-9"><h4 class="text-primary">@Model.Precio.ToString("C")</h4></dd>
+
+                    <dt class="col-sm-3">Disponibilidad:</dt>
+                    <dd class="col-sm-9">
+                        @if (Model.Disponibilidad)
+                        {
+                            <span class="badge bg-success fs-6">
+                                <i class="bi bi-check-circle"></i> Disponible
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger fs-6">
+                                <i class="bi bi-x-circle"></i> No disponible
+                            </span>
+                        }
+                    </dd>
+                </dl>
+
+                <hr />
+
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver a la lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

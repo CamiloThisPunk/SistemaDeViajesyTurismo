@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Inicio - DMGOTRAVEL";
+}
+
+<div class="text-center mb-5">
+    <div class="p-5 bg-primary text-white rounded shadow">
+        <h1 class="display-4 fw-bold">
+            <i class="bi bi-airplane-fill me-3"></i>Bienvenido a DMGOTRAVEL
+        </h1>
+        <p class="lead">Tu próxima aventura comienza aquí. Descubre destinos increíbles alrededor del mundo.</p>
+        <hr class="my-4 bg-white">
+        <p>Sistema profesional de gestión de viajes y turismo</p>
+        <a class="btn btn-warning btn-lg" asp-controller="Destinos" asp-action="Index">
+            <i class="bi bi-compass"></i> Explorar Destinos
+        </a>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="bi bi-geo-alt-fill text-primary" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Destinos Increíbles</h5>
+                <p class="card-text">Explora los mejores destinos turísticos con paquetes completos y precios accesibles.</p>
+                <a asp-controller="Destinos" asp-action="Index" class="btn btn-outline-primary">Ver Destinos</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="bi bi-calendar-check-fill text-success" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Reservas Fáciles</h5>
+                <p class="card-text">Realiza tus reservas de manera rápida y segura con nuestro sistema intuitivo.</p>
+                <a asp-controller="Reservas" asp-action="Create" class="btn btn-outline-success">Nueva Reserva</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="bi bi-credit-card-fill text-info" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Pagos Seguros</h5>
+                <p class="card-text">Realiza tus pagos de forma segura y recibe confirmación inmediata de tu reserva.</p>
+                <a asp-controller="Pagos" asp-action="Index" class="btn btn-outline-info">Gestionar Pagos</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm bg-light">
+            <div class="card-body">
+                <h3 class="text-center mb-4">
+                    <i class="bi bi-star-fill text-warning"></i> ¿Por qué elegir DMGOTRAVEL?
+                </h3>
+                <div class="row">
+                    <div class="col-md-3 text-center mb-3">
+                        <i class="bi bi-shield-check text-primary" style="font-size: 2.5rem;"></i>
+                        <h6 class="mt-2">100% Seguro</h6>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <i class="bi bi-clock-history text-success" style="font-size: 2.5rem;"></i>
+                        <h6 class="mt-2">24/7 Disponible</h6>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <i class="bi bi-award text-warning" style="font-size: 2.5rem;"></i>
+                        <h6 class="mt-2">Mejor Calidad</h6>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <i class="bi bi-people text-info" style="font-size: 2.5rem;"></i>
+                        <h6 class="mt-2">Atención Personalizada</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

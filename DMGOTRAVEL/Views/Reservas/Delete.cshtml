@@ -1,0 +1,59 @@
+@model DMGOTRAVEL.Web.DTOs.ReservaDTO
+
+@{
+    ViewData["Title"] = "Eliminar Reserva";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="bi bi-trash"></i> Eliminar Reserva</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>¿Está seguro que desea eliminar esta reserva?</strong>
+                    <p class="mb-0 mt-2">Esta acción no se puede deshacer.</p>
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-4">ID:</dt>
+                    <dd class="col-sm-8">#@Model.Id</dd>
+
+                    <dt class="col-sm-4">Usuario:</dt>
+                    <dd class="col-sm-8">@Model.NombreUsuario</dd>
+
+                    <dt class="col-sm-4">Destino:</dt>
+                    <dd class="col-sm-8">@Model.NombreDestino</dd>
+
+                    <dt class="col-sm-4">Fecha de Reserva:</dt>
+                    <dd class="col-sm-8">@Model.FechaReserva.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4">Número de Personas:</dt>
+                    <dd class="col-sm-8">@Model.NumeroPersonas</dd>
+
+                    <dt class="col-sm-4">Precio Total:</dt>
+                    <dd class="col-sm-8">@Model.PrecioTotal?.ToString("C")</dd>
+
+                    <dt class="col-sm-4">Estado:</dt>
+                    <dd class="col-sm-8">@Model.Estado</dd>
+                </dl>
+
+                <hr />
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Confirmar Eliminación
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

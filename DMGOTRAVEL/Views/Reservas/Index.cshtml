@@ -1,0 +1,102 @@
+@model IEnumerable<DMGOTRAVEL.Web.DTOs.ReservaDTO>
+
+@{
+    ViewData["Title"] = "Reservas";
+}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-calendar-check-fill"></i> Gestión de Reservas
+        </h2>
+        <hr />
+    </div>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-12">
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Nueva Reserva
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                @if (Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Usuario</th>
+                                    <th>Destino</th>
+                                    <th>Fecha Reserva</th>
+                                    <th>Personas</th>
+                                    <th>Precio Total</th>
+                                    <th>Estado</th>
+                                    <th>Fecha Creación</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.Id</td>
+                                        <td>@item.NombreUsuario</td>
+                                        <td>@item.NombreDestino</td>
+                                        <td>@item.FechaReserva.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            <span class="badge bg-info">
+                                                <i class="bi bi-people"></i> @item.NumeroPersonas
+                                            </span>
+                                        </td>
+                                        <td class="fw-bold text-primary">@item.PrecioTotal?.ToString("C")</td>
+                                        <td>
+                                            @if (item.Estado == "Confirmada")
+                                            {
+                                                <span class="badge bg-success">@item.Estado</span>
+                                            }
+                                            else if (item.Estado == "Pendiente")
+                                            {
+                                                <span class="badge bg-warning text-dark">@item.Estado</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">@item.Estado</span>
+                                            }
+                                        </td>
+                                        <td>@item.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary" title="Ver detalles">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning" title="Editar">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger" title="Eliminar">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info text-center">
+                        <i class="bi bi-info-circle me-2"></i>No hay reservas registradas.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

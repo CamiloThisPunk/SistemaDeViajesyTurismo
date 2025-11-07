@@ -1,0 +1,76 @@
+@model DMGOTRAVEL.Web.DTOs.ReservaDTO
+
+@{
+    ViewData["Title"] = "Detalles de Reserva";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0"><i class="bi bi-info-circle"></i> Detalles de la Reserva</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">ID de Reserva:</dt>
+                    <dd class="col-sm-8"><span class="badge bg-secondary fs-6">#@Model.Id</span></dd>
+
+                    <dt class="col-sm-4">Usuario:</dt>
+                    <dd class="col-sm-8">@Model.NombreUsuario</dd>
+
+                    <dt class="col-sm-4">Destino:</dt>
+                    <dd class="col-sm-8"><strong>@Model.NombreDestino</strong></dd>
+
+                    <dt class="col-sm-4">Fecha de Reserva:</dt>
+                    <dd class="col-sm-8">@Model.FechaReserva.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4">Número de Personas:</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge bg-info fs-6">
+                            <i class="bi bi-people"></i> @Model.NumeroPersonas personas
+                        </span>
+                    </dd>
+
+                    <dt class="col-sm-4">Precio Total:</dt>
+                    <dd class="col-sm-8"><h4 class="text-primary">@Model.PrecioTotal?.ToString("C")</h4></dd>
+
+                    <dt class="col-sm-4">Estado:</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.Estado == "Confirmada")
+                        {
+                            <span class="badge bg-success fs-6">
+                                <i class="bi bi-check-circle"></i> @Model.Estado
+                            </span>
+                        }
+                        else if (Model.Estado == "Pendiente")
+                        {
+                            <span class="badge bg-warning text-dark fs-6">
+                                <i class="bi bi-clock"></i> @Model.Estado
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger fs-6">
+                                <i class="bi bi-x-circle"></i> @Model.Estado
+                            </span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4">Fecha de Creación:</dt>
+                    <dd class="col-sm-8">@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</dd>
+                </dl>
+
+                <hr />
+
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver a la lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
